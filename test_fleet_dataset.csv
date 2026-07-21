@@ -1,0 +1,6 @@
+vessel_id,vessel_name,cargo_type,origin_name,origin_lat,origin_lng,dest_name,dest_lat,dest_lng,speed_knots,cargo_value_usd
+VESSEL-DXB-01,"Jebel Ali Express IV","Electronics & Consumer Goods","Jebel Ali Port (Dubai)",24.9857,55.0683,"King Abdulaziz Port (Dammam)",26.5400,50.1500,18.5,2800000.0
+VESSEL-RUH-09,"Desert Overland Convoy 40","Automotive Engine Parts","King Abdulaziz Port (Dammam)",26.5400,50.1500,"Riyadh Dry Port Hub",24.6467,46.7583,22.0,1400000.0
+VESSEL-JED-03,"Red Sea Pioneer","Pharmaceutical Cold Chain","Jeddah Islamic Port",21.4683,39.1633,"King Abdullah Port (KAEC)",22.5283,39.1083,16.0,4200000.0
+VESSEL-OMN-12,"Salalah Trans-Ocean Voyager","Industrial Solar Modules","Port of Salalah (Oman)",16.9383,54.0050,"Hamad Port (Qatar)",25.0117,51.6117,14.5,3100000.0
+VESSEL-KWT-88,"Shuwaikh Cargo Liner","FMCG Food & Produce","Khalifa Port (Abu Dhabi)",24.8083,54.6600,"Shuwaikh Port (Kuwait)",29.3517,47.9333,17.0,950000.0

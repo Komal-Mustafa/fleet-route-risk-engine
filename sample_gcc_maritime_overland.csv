@@ -1,0 +1,4 @@
+id,name,type,from,o_lat,o_lng,to,d_lat,d_lng,speed,value
+SHIP-101,"Ras Tanura Supertanker","Crude Oil","Ras Tanura Terminal",26.6433,50.1600,"Yanbu Port",24.0900,38.0600,15.0,8500000.0
+TRUCK-202,"Sharjah Inter-Port Freight","Spare Parts","Sharjah Inland Depot",25.3572,55.3911,"Muscat Sohar Port",24.3644,56.7468,20.0,750000.0
+SHIP-303,"Duqm Logistics Carrier","Heavy Equipment","Duqm Port Oman",19.6631,57.7019,"Bahrain Khalifa Port",26.2089,50.6861,16.5,2300000.0
