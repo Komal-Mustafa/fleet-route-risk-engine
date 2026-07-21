@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FleetPulse — Real-Time Fleet & Logistics Spatial Risk Engine</title>
+  <title>FleetPulse — Real-Time Geo-Spatial Fleet Risk & Motion Graphics Engine</title>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,15 +22,9 @@
             surface: "#0f172a",
             card: "#182238",
             border: "#1e293b",
-            cyan: {
-              400: "#22d3ee",
-              500: "#06b6d4",
-              600: "#0891b2"
-            }
+            cyan: { 400: "#22d3ee", 500: "#06b6d4", 600: "#0891b2" }
           },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          }
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
         }
       }
     }
@@ -53,21 +47,39 @@
       background: rgba(15, 23, 42, 0.82);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(6, 182, 212, 0.2);
+      border: 1px solid rgba(6, 182, 212, 0.25);
     }
-    .glass-card-hover { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+    .glass-card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     .glass-card-hover:hover {
-      border-color: rgba(6, 182, 212, 0.5);
-      box-shadow: 0 10px 35px rgba(6, 182, 212, 0.2);
+      border-color: rgba(34, 211, 238, 0.6);
+      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.25);
+      transform: translateY(-2px);
     }
     
-    /* Glowing Animations */
-    @keyframes pulse-glow {
-      0%, 100% { transform: scale(1); opacity: 0.9; box-shadow: 0 0 15px rgba(6, 182, 212, 0.6); }
-      50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 25px rgba(6, 182, 212, 1); }
+    /* Motion Graphics & Glowing Animations */
+    @keyframes radar-sweep {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
-    .glow-cyan-node { animation: pulse-glow 2s infinite ease-in-out; }
-    
+    .radar-sweep-effect {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 400px; height: 400px;
+      margin-top: -200px; margin-left: -200px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(6, 182, 212, 0.25) 0deg, rgba(6, 182, 212, 0) 60deg);
+      animation: radar-sweep 6s linear infinite;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.7); }
+      70% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 0 15px rgba(34, 211, 238, 0); }
+      100% { transform: scale(0.95); opacity: 0.8; box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+    }
+    .glowing-node { animation: pulse-ring 2.5s infinite ease-in-out; }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0b0f19; }
@@ -78,26 +90,26 @@
 <body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
 
   <!-- Header -->
-  <header class="border-b border-cyan-500/20 bg-[#0c1221]/90 backdrop-blur-md sticky top-0 z-40 px-6 py-4">
+  <header class="border-b border-cyan-500/30 bg-[#0c1221]/95 backdrop-blur-md sticky top-0 z-40 px-6 py-4 shadow-xl">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
       
       <!-- Brand -->
       <div class="flex items-center gap-3">
-        <div class="p-2.5 bg-gradient-to-tr from-cyan-600 to-indigo-600 rounded-xl shadow-lg shadow-cyan-500/20">
+        <div class="p-2.5 bg-gradient-to-tr from-cyan-600 to-indigo-600 rounded-xl shadow-lg shadow-cyan-500/30">
           <i data-lucide="navigation" class="w-6 h-6 text-white animate-pulse"></i>
         </div>
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-xl font-bold tracking-tight text-white">
-              FleetPulse <span class="text-cyan-400 font-mono text-xs px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20">Spatial Risk Engine</span>
+              FleetPulse <span class="text-cyan-400 font-mono text-xs px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/30">Radar Motion UI</span>
             </h1>
             <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-              Live Haversine Radar
+              Spatial Radar Active
             </span>
           </div>
           <p class="text-xs text-slate-400">
-            Real-Time Geo-Spatial Fleet Trajectories, Weather Risk & 10,000-Trial Monte Carlo ETA Engine
+            Advanced Geo-Spatial Fleet Risk Radar, Motion Graphics & 10,000-Trial Monte Carlo Engine
           </p>
         </div>
       </div>
@@ -122,7 +134,7 @@
         </button>
 
         <!-- Upload CSV Button -->
-        <button onclick="openModal()" class="flex items-center gap-2 text-xs font-semibold text-white bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 px-4 py-2 rounded-lg shadow-md shadow-cyan-600/30 transition-all active:scale-[0.98]">
+        <button onclick="openModal()" class="flex items-center gap-2 text-xs font-semibold text-white bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 px-4 py-2 rounded-lg shadow-lg shadow-cyan-600/30 transition-all active:scale-[0.98]">
           <i data-lucide="upload" class="w-4 h-4"></i>
           Upload Fleet CSV
         </button>
@@ -184,51 +196,57 @@
 
     </div>
 
-    <!-- Interactive Leaflet Spatial Map (Full Area Visualization) -->
-    <div class="glass-card rounded-2xl p-5 border border-cyan-500/20 flex flex-col space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+    <!-- Leaflet Map Container with Motion Sweep Overlay -->
+    <div class="glass-card rounded-2xl p-5 border border-cyan-500/30 flex flex-col space-y-4 relative overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800 z-30">
         <div>
           <div class="flex items-center gap-2">
             <i data-lucide="map-pin" class="w-5 h-5 text-cyan-400"></i>
-            <h2 class="text-base font-bold text-white">Live Geo-Spatial Trade Lane Radar</h2>
-            <span class="text-[10px] bg-cyan-500/10 text-cyan-300 px-2 py-0.5 rounded border border-cyan-500/20">GCC Maritime & Overland Trajectories</span>
+            <h2 class="text-base font-bold text-white">Live Geo-Spatial Trade Lane Motion Radar</h2>
+            <span class="text-[10px] bg-cyan-500/10 text-cyan-300 px-2 py-0.5 rounded border border-cyan-500/20">GCC Trajectory Vectors</span>
           </div>
           <p class="text-xs text-slate-400 mt-0.5">Click any vessel marker or trajectory line to view spatial risk vectors</p>
         </div>
         <div class="flex items-center gap-3 text-xs text-slate-400">
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> Optimal</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Moderate</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> High Risk</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 glowing-node"></span> Optimal</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 glowing-node"></span> Moderate</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 glowing-node"></span> High Risk</span>
         </div>
       </div>
 
-      <!-- Leaflet Map Container -->
-      <div id="map" class="h-[420px] w-full rounded-xl border border-slate-800 relative z-10 shadow-2xl"></div>
+      <!-- Leaflet Map -->
+      <div class="relative w-full rounded-xl overflow-hidden border border-slate-800">
+        <div id="map" class="h-[430px] w-full relative z-10 shadow-2xl"></div>
+        <div class="radar-sweep-effect"></div>
+      </div>
     </div>
 
-    <!-- Charts & Selected Vessel Intelligence -->
+    <!-- Charts Row: Doughnut / Pie Chart + Bar Charts -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       
-      <!-- Monte Carlo ETA Delay Distribution Chart (7 Cols) -->
-      <div class="lg:col-span-7 glass-card rounded-xl p-5 border border-slate-800 flex flex-col">
+      <!-- Route Status Risk Breakdown Pie / Doughnut Chart (4 Cols) -->
+      <div class="lg:col-span-4 glass-card rounded-xl p-5 border border-slate-800 flex flex-col">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <i data-lucide="pie-chart" class="w-4 h-4 text-cyan-400"></i>
+            <h3 class="text-sm font-bold text-white">Route Risk Status Distribution</h3>
+          </div>
+          <span class="text-[10px] text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20">Breakdown</span>
+        </div>
+        <div class="h-64 relative w-full flex items-center justify-center">
+          <canvas id="pieChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Monte Carlo ETA Delay Distribution (4 Cols) -->
+      <div class="lg:col-span-4 glass-card rounded-xl p-5 border border-slate-800 flex flex-col">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800">
           <div>
             <div class="flex items-center gap-2">
-              <i data-lucide="activity" class="w-4 h-4 text-cyan-400"></i>
-              <h3 class="text-sm font-bold text-white">Monte Carlo ETA Delay Distribution</h3>
-              <span class="text-[10px] bg-cyan-500/10 text-cyan-300 px-2 py-0.5 rounded border border-cyan-500/20">N = 10,000 Trials</span>
+              <i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i>
+              <h3 class="text-sm font-bold text-white">Monte Carlo ETA Delays</h3>
             </div>
-            <p id="mcSubTitle" class="text-xs text-slate-400 mt-0.5">Target Vessel: Select Route Below</p>
-          </div>
-          <div class="flex items-center gap-3 text-xs">
-            <div class="bg-slate-900 px-3 py-1 rounded-lg border border-slate-800">
-              <span class="text-slate-400">Delay Risk: </span>
-              <span id="mcDelayPct" class="font-bold text-rose-400">0%</span>
-            </div>
-            <div class="bg-slate-900 px-3 py-1 rounded-lg border border-slate-800">
-              <span class="text-slate-400">Demurrage: </span>
-              <span id="mcDemurrageVal" class="font-bold text-amber-400">$0</span>
-            </div>
+            <p id="mcSubTitle" class="text-xs text-slate-400 mt-0.5">Target: Selecting...</p>
           </div>
         </div>
         <div class="h-64 relative w-full">
@@ -236,14 +254,14 @@
         </div>
       </div>
 
-      <!-- Route Spatial Risk Scores Comparison (5 Cols) -->
-      <div class="lg:col-span-5 glass-card rounded-xl p-5 border border-slate-800 flex flex-col">
+      <!-- Spatial Risk Scores Comparison (4 Cols) -->
+      <div class="lg:col-span-4 glass-card rounded-xl p-5 border border-slate-800 flex flex-col">
         <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
           <div class="flex items-center gap-2">
-            <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-400"></i>
-            <h3 class="text-sm font-bold text-white">Fleet Spatial Risk Index Comparison</h3>
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-400"></i>
+            <h3 class="text-sm font-bold text-white">Fleet Risk Index Comparison</h3>
           </div>
-          <span class="text-[11px] text-slate-400">Score Out of 100</span>
+          <span class="text-[11px] text-slate-400">Score / 100</span>
         </div>
         <div class="h-64 relative w-full">
           <canvas id="riskChart"></canvas>
@@ -252,7 +270,7 @@
 
     </div>
 
-    <!-- Fleet Data Datagrid -->
+    <!-- Fleet Data Table -->
     <div class="glass-card rounded-xl border border-slate-800 p-5 space-y-4">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-3 border-b border-slate-800">
         <div class="relative w-full sm:w-72">
@@ -307,7 +325,7 @@
 
       <div class="border-2 border-dashed border-slate-800 bg-slate-900/50 rounded-xl p-8 text-center cursor-pointer hover:border-cyan-500" onclick="document.getElementById('csvFileInput').click()">
         <input type="file" id="csvFileInput" accept=".csv,.txt" class="hidden" onchange="handleFileSelect(event)">
-        <i data-lucide="map" class="w-8 h-8 text-cyan-400 mx-auto mb-2"></i>
+        <i data-lucide="map" class="w-8 h-8 text-cyan-400 mx-auto mb-2 animate-bounce"></i>
         <p id="fileLabel" class="text-sm font-semibold text-slate-200">Click to browse or drop CSV route file</p>
         <p class="text-xs text-slate-500 mt-1">Auto-matches lat, lng, speed, cargo value</p>
       </div>
@@ -319,7 +337,7 @@
     </div>
   </div>
 
-  <!-- JavaScript Engine & Cartography -->
+  <!-- JavaScript Engine & Motion Cartography -->
   <script>
     let currentCurrency = 'USD';
     let selectedFileObject = null;
@@ -338,12 +356,12 @@
     let processedRoutes = [];
     let selectedRoute = null;
 
+    let pieChartInstance = null;
     let etaChartInstance = null;
     let riskChartInstance = null;
 
-    // Haversine Formula in Nautical Miles
     function haversineNM(lat1, lon1, lat2, lon2) {
-      const R = 3440.065; // Radius of earth in nautical miles
+      const R = 3440.065;
       const dLat = (lat2 - lat1) * Math.PI / 180;
       const dLon = (lon2 - lon1) * Math.PI / 180;
       const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
@@ -367,7 +385,6 @@
         if (riskScore >= 65) status = 'HIGH_RISK_HAZARD';
         else if (riskScore >= 35) status = 'MODERATE_DELAY';
 
-        // Monte Carlo 10,000-trial simulation
         let delays = 0;
         let totalDemurrage = 0;
         const trials = 10000;
@@ -401,11 +418,8 @@
     function initMap() {
       if (map) return;
       map = L.map('map', { zoomControl: true }).setView([24.5, 48.0], 5);
-      
-      // CartoDB Dark Matter Tile Layer
       L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; CartoDB & OpenStreetMap',
-        subdomains: 'abcd', maxZoom: 19
+        attribution: '&copy; CartoDB & OpenStreetMap', subdomains: 'abcd', maxZoom: 19
       }).addTo(map);
 
       markersLayer = L.layerGroup().addTo(map);
@@ -418,23 +432,20 @@
       polylinesLayer.clearLayers();
 
       processedRoutes.forEach(r => {
-        let color = '#22d3ee'; // Electric Cyan Optimal
-        if (r.status === 'HIGH_RISK_HAZARD') color = '#ef4444'; // Red
-        else if (r.status === 'MODERATE_DELAY') color = '#f59e0b'; // Amber
+        let color = '#22d3ee';
+        if (r.status === 'HIGH_RISK_HAZARD') color = '#ef4444';
+        else if (r.status === 'MODERATE_DELAY') color = '#f59e0b';
 
-        // Origin Marker
         L.circleMarker([r.origin_lat, r.origin_lng], {
           radius: 6, color: color, fillColor: color, fillOpacity: 0.8
         }).bindTooltip(`<b>Origin: ${r.origin_name}</b><br>Vessel: ${r.vessel_name}`).addTo(markersLayer);
 
-        // Destination Marker
         L.circleMarker([r.dest_lat, r.dest_lng], {
           radius: 8, color: '#ffffff', fillColor: color, fillOpacity: 0.9
         }).bindTooltip(`<b>Dest: ${r.dest_name}</b><br>Vessel: ${r.vessel_name}`).addTo(markersLayer);
 
-        // Animated Trajectory Line
         const polyline = L.polyline([[r.origin_lat, r.origin_lng], [r.dest_lat, r.dest_lng]], {
-          color: color, weight: 3, opacity: 0.7, dashArray: '8, 8'
+          color: color, weight: 3, opacity: 0.75, dashArray: '8, 8'
         }).addTo(polylinesLayer);
 
         polyline.on('click', () => { selectedRoute = r; renderApp(); });
@@ -448,11 +459,12 @@
         selectedRoute = processedRoutes[0];
       }
 
-      let totalCargo = 0, optCount = 0, highCount = 0, totalDemurrage = 0;
+      let totalCargo = 0, optCount = 0, modCount = 0, highCount = 0, totalDemurrage = 0;
       processedRoutes.forEach(r => {
         totalCargo += r.cargo_value_usd;
         if (r.status === 'OPTIMAL') optCount++;
-        if (r.status === 'HIGH_RISK_HAZARD') highCount++;
+        else if (r.status === 'MODERATE_DELAY') modCount++;
+        else if (r.status === 'HIGH_RISK_HAZARD') highCount++;
         totalDemurrage += r.expected_delay_penalty_usd;
       });
 
@@ -464,9 +476,98 @@
 
       renderTable();
       renderMapVisuals();
+      renderPieChart(optCount, modCount, highCount);
       renderEtaChart();
       renderRiskChart();
       lucide.createIcons();
+    }
+
+    function renderPieChart(opt, mod, high) {
+      const ctx = document.getElementById('pieChart').getContext('2d');
+      if (pieChartInstance) pieChartInstance.destroy();
+
+      pieChartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Optimal Routes', 'Moderate Delay', 'High Risk Hazard'],
+          datasets: [{
+            data: [opt, mod, high],
+            backgroundColor: ['#22d3ee', '#f59e0b', '#ef4444'],
+            borderColor: '#0f172a',
+            borderWidth: 3,
+            hoverOffset: 12
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '65%',
+          animation: { animateScale: true, animateRotate: true, duration: 1200, easing: 'easeOutQuart' },
+          plugins: {
+            legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 11 }, padding: 15 } }
+          }
+        }
+      });
+    }
+
+    function renderEtaChart() {
+      if (!selectedRoute) return;
+      document.getElementById('mcSubTitle').innerText = `Target: ${selectedRoute.vessel_name} (${selectedRoute.vessel_id})`;
+
+      const nominal = selectedRoute.transit_hours_nominal;
+      const bins = 12;
+      const labels = [];
+      const counts = [];
+      const colors = [];
+
+      for (let i = 0; i < bins; i++) {
+        const h = Math.round(nominal + i * 2.5);
+        labels.push(`${h}h`);
+        const isDelay = h > nominal + 3.0;
+        counts.push(Math.round(Math.exp(-i / 3) * 1200 + Math.random() * 50));
+        colors.push(isDelay ? '#ef4444' : '#22d3ee');
+      }
+
+      const ctx = document.getElementById('etaChart').getContext('2d');
+      if (etaChartInstance) etaChartInstance.destroy();
+
+      etaChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: { labels: labels, datasets: [{ data: counts, backgroundColor: colors }] },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          animation: { duration: 1000, easing: 'easeOutQuart' },
+          scales: {
+            x: { ticks: { color: '#64748b', font: { size: 10 } }, grid: { display: false } },
+            y: { ticks: { color: '#64748b', font: { size: 10 } }, grid: { color: '#1e293b' } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function renderRiskChart() {
+      const topRoutes = processedRoutes.slice(0, 5);
+      const ctx = document.getElementById('riskChart').getContext('2d');
+      if (riskChartInstance) riskChartInstance.destroy();
+
+      riskChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: topRoutes.map(r => r.vessel_id),
+          datasets: [{ label: 'Spatial Risk Score', data: topRoutes.map(r => r.risk_score), backgroundColor: '#06b6d4' }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          indexAxis: 'y',
+          animation: { duration: 1000 },
+          scales: {
+            x: { ticks: { color: '#64748b', font: { size: 10 } }, grid: { color: '#1e293b' } },
+            y: { ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { display: false } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
     }
 
     function renderTable() {
@@ -494,66 +595,6 @@
           <td class="p-3 text-center">${badge}</td>
         `;
         tbody.appendChild(tr);
-      });
-    }
-
-    function renderEtaChart() {
-      if (!selectedRoute) return;
-      document.getElementById('mcSubTitle').innerText = `Target Vessel: ${selectedRoute.vessel_name} (${selectedRoute.vessel_id})`;
-      document.getElementById('mcDelayPct').innerText = `${selectedRoute.delay_probability_percent}%`;
-      document.getElementById('mcDemurrageVal').innerText = `${currentCurrency} ${selectedRoute.expected_delay_penalty_usd.toLocaleString()}`;
-
-      const nominal = selectedRoute.transit_hours_nominal;
-      const bins = 15;
-      const labels = [];
-      const counts = [];
-      const colors = [];
-
-      for (let i = 0; i < bins; i++) {
-        const h = Math.round(nominal + i * 2.5);
-        labels.push(`${h}h`);
-        const isDelay = h > nominal + 3.0;
-        counts.push(Math.round(Math.exp(-i / 3) * 1200 + Math.random() * 50));
-        colors.push(isDelay ? '#ef4444' : '#22d3ee');
-      }
-
-      const ctx = document.getElementById('etaChart').getContext('2d');
-      if (etaChartInstance) etaChartInstance.destroy();
-
-      etaChartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: { labels: labels, datasets: [{ data: counts, backgroundColor: colors }] },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          scales: {
-            x: { ticks: { color: '#64748b', font: { size: 10 } }, grid: { display: false } },
-            y: { ticks: { color: '#64748b', font: { size: 10 } }, grid: { color: '#1e293b' } }
-          },
-          plugins: { legend: { display: false } }
-        }
-      });
-    }
-
-    function renderRiskChart() {
-      const topRoutes = processedRoutes.slice(0, 5);
-      const ctx = document.getElementById('riskChart').getContext('2d');
-      if (riskChartInstance) riskChartInstance.destroy();
-
-      riskChartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: topRoutes.map(r => r.vessel_id),
-          datasets: [{ label: 'Spatial Risk Score', data: topRoutes.map(r => r.risk_score), backgroundColor: '#06b6d4' }]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          indexAxis: 'y',
-          scales: {
-            x: { ticks: { color: '#64748b', font: { size: 10 } }, grid: { color: '#1e293b' } },
-            y: { ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { display: false } }
-          },
-          plugins: { legend: { display: false } }
-        }
       });
     }
 
